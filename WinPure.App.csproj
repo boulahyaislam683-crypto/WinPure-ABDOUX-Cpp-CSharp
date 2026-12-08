@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>WinPure</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\x64\Release\WinPure.Core.dll" Condition="Exists('..\x64\Release\WinPure.Core.dll')">
+      <Link>WinPure.Core.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\x64\Debug\WinPure.Core.dll" Condition="'$(Configuration)' == 'Debug' and Exists('..\x64\Debug\WinPure.Core.dll')">
+      <Link>WinPure.Core.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
